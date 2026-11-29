@@ -35,6 +35,7 @@ Rules:
 - [📁 Project Structure](#-project-structure)
 - [✨ Key Features](#-key-features)
 - [🧩 Design Decisions](#-design-decisions)
+- [📊 Results & Limitations](#-results--limitations)
 - [⚡ Quick Start](#-quick-start)
 - [⚙️ Setup & Installation](#️-setup--installation)
 - [🚀 Walkthrough](#-walkthrough)
@@ -173,6 +174,27 @@ Full records in [docs/decisions.md](docs/decisions.md).
 | Decision | Why |
 |----------|-----|
 | **<Decision>** | <Reason, and what was traded off> |
+
+---
+
+## 📊 Results & Limitations
+
+<!-- Claim only what you can show. Interviewers trust a project that states where its evidence stops. -->
+
+| Status | What |
+|--------|------|
+| ✅ Implemented and tested | <component — link to the test or file> |
+| 🧪 Built, not measured yet | <component> |
+| 📐 Designed only (not built) | <planned piece — keep it out of the bullets above> |
+
+**Measured results** (every number needs its setup, or don't publish it):
+
+| Metric | Result | Measured on |
+|--------|--------|-------------|
+| <e.g. recall@5 / p95 latency / accuracy> | <value> | <dataset + size, hardware, date, command or report link> |
+
+**Known limitation:** <one honest limit, e.g. "evaluated on 40 hand-labelled questions only">
+**Next improvement:** <what you'd do next and how you'd verify it>
 
 ---
 
