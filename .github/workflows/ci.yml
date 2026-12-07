@@ -24,5 +24,6 @@ jobs:
           uv run ruff format --diff . > fmt.diff 2>&1; code=$?
           if [ $code -ne 0 ]; then head -20 fmt.diff | sed 's/^/::error::/'; fi   # show diff on run page
           exit $code
-      - run: uv run pytest
+      - name: Tests + coverage report (no threshold yet; add --cov-fail-under once you know your baseline)
+        run: uv run --with pytest-cov pytest --cov=src --cov-report=term-missing:skip-covered
       - run: docker build -t app .
