@@ -1,0 +1,26 @@
+# Security checks on every push / PR + weekly (new CVEs appear even when the code doesn't change).
+name: security
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"               # Mondays 03:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0               # scan full history: a key deleted later is still leaked
+      - name: Secrets (gitleaks)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact --verbose
+      - uses: astral-sh/setup-uv@v7
+      - name: Dependencies (pip-audit on locked production deps)
+        run: |
+          uv export --frozen --no-dev --no-hashes --no-emit-project --format requirements-txt > /tmp/req.txt
+          uvx pip-audit -r /tmp/req.txt --disable-pip --no-deps --progress-spinner off

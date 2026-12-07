@@ -300,3 +300,9 @@ make docker
 | 💼 LinkedIn | [linkedin.com/in/vijayrangvani](https://www.linkedin.com/in/vijayrangvani/) |
 
 **Focus Areas:** <Python · FastAPI · ...>
+
+---
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).

@@ -12,6 +12,7 @@ A lean Python/FastAPI template I use to start new projects with tests, linting, 
 | Quality | ruff, pytest, pre-commit | `make check` runs the same lint, format and test steps as CI (CI also builds the Docker image) |
 | Container | Dockerfile | Cached dependency layer, locked versions, no dev deps, non-root user |
 | Decisions | `docs/decisions.md` | Record of why each choice was made |
+| Security CI | `.github/workflows/security.yml` + `dependabot.yml` | gitleaks over git history, pip-audit on locked deps (also weekly), grouped dependency PRs |
 | AI assistant guard | `.claude/settings.json` hook | Claude Code can't read or edit `.env` files (a hook always runs; a CLAUDE.md rule can be missed) |
 
 Deliberately **not** included: databases, LLM clients, RAG, auth. Each project needs different ones; they get added when a real project needs them.
