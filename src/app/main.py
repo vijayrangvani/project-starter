@@ -29,7 +29,7 @@ READINESS_CHECKS: dict[str, Callable[[], object]] = {}
 
 
 @app.get("/health")
-def health() -> dict:
+def health() -> dict[str, str]:
     """Liveness: the process is up. No dependency checks, so a slow DB never restarts the pod."""
     return {"status": "ok", "environment": settings.environment}
 
