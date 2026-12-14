@@ -15,7 +15,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=9.2.0", "httpx>=0.29.0", "ruff>=0.17.6", "pre-commit>=3.7"]   # installed by `uv sync`, not in production
+dev = [
+    "pytest>=9.2.0",
+    "httpx>=0.29.0",
+    "ruff>=0.17.6",
+    "pre-commit>=3.7",
+    "mypy>=2.4.1",
+]   # installed by `uv sync`, not in production
 
 [build-system]
 requires = ["setuptools>=84.2.1"]
@@ -30,7 +36,18 @@ target-version = "py314"
 
 [tool.ruff.lint]
 # E/F: errors  I: import order  B: likely bugs  UP: modern syntax  SIM: simplifications
-select = ["E", "F", "I", "B", "UP", "SIM"]
+# S: security (bandit rules: hard-coded passwords, eval, shell=True, weak hashes, binding 0.0.0.0 …)
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]              # assert is how pytest tests work; fine in tests only
+
+[tool.mypy]
+# Type checking: hints are checked before runtime. Strict for this small src/; relax per module
+# ([[tool.mypy.overrides]]) if a big legacy module needs time to catch up.
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]          # understands BaseSettings / BaseModel fields
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

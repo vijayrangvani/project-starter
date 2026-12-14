@@ -2,7 +2,8 @@
 
 ## Commands
 - Install: `make install` · Run: `make run` · Test: `make test` · Lint/format: `make format`
-- Before saying a task is done: `make check` must pass.
+- Before saying a task is done: `make check` must pass (ruff incl. security rules, mypy strict on src/, pytest).
+- Type every new function; don't silence mypy or ruff with ignores unless the comment says why.
 - Dependencies: `uv add <pkg>` / `uv add --dev <pkg>` — never pip install, never edit uv.lock by hand.
 
 ## Structure
